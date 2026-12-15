@@ -38,8 +38,12 @@ ok(/TOUR_STEPS=\[[\s\S]*?'#p-daily'/.test(html), 'the tour covers the Daily Miss
 for (const t of ['#p-exam', '#setBtn', '#howBtn']) ok(new RegExp("TOUR_STEPS=\\[[\\s\\S]*?'" + t + "'").test(html), 'the tour covers ' + t);
 for (const id of ['musicBtn', 'setBtn', 'howBtn', 'setPanel', 'howPanel', 'calmBtn', 'easyBtn', 'soundBtn', 'cineBtn', 'crtBtn', 'fzBtn', 'scBtn', 'hangar', 'report', 'boardPanel', 'lbBody']) ok(html.includes('id="' + id + '"'), 'page has #' + id);
 const art = ['logo', 'mode-school'].concat(((html.match(/const BADGE_ART='([^']+)'/) || [])[1] || '').split(' ').map(b => 'ach-' + b), ['ach-guardian']);
-/* planet and story pictures are not painted yet: the game draws its planets and shows the story as text */
-ok(art.length === 2 + 17 + 1, 'expected 20 pictures, found ' + art.length);
+ok(art.length === 2 + 17 + 1, 'expected 20 shared pictures, found ' + art.length);
+/* this game's own painted art (v1.3): planets, story pictures, the cast, backdrops and tiles */
+for (let n = 1; n <= 17; n++) art.push('planet-' + n, 'story-' + n);
+art.push('story-end', 'mode-boss', 'mode-exam', 'mode-rogue', 'bg-base', 'bg-galaxy', 'bg-storm',
+  'por-entropy', 'por-entropy-mad', 'por-entropy-lost', 'por-disorder', 'por-scrambler', 'por-control',
+  'pose-entropy-1', 'pose-entropy-2', 'pose-entropy-3', 'pose-disorder', 'pose-scrambler', 'pose-ship-1', 'pose-ship-2');
 ok(!/Entropy|Scrambler|General Disorder/.test(html.replace(/\/\*[\s\S]*?\*\//g, '').replace(/window\.BANK_SNAPSHOT=.*/, '')), 'the old cast (Entropy, Scramblers, General Disorder) is still named somewhere outside comments');
 ok(/drill:'[^']+'/.test((html.match(/const KIND=\{[^}]+\}/) || [''])[0]) && /drill:\d+/.test((html.match(/const SHIELDS=\{[^}]+\}/) || [''])[0]), 'the skill drill needs a stats name (KIND) and shields (SHIELDS)');
 for (const a of art) ok(fs.existsSync(path.join(ROOT, 'assets', a + '.webp')), 'missing picture assets/' + a + '.webp');

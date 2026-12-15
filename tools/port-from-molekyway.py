@@ -124,14 +124,14 @@ STORY = ['The Scramblers had swapped every label on Functiona. With each functio
          'On Ureon, nitrogen leaves safely as urea, and the carbon skeletons go on to make energy.']
 END = 'Lord Entropy’s storm breaks apart. Seventeen worlds shine in order again, and the Carbon Cosmos has a new guardian: you. Entropy never rests, so keep practicing.'
 rx(r"const STORY=\{1:'[\s\S]*?'\};", 'const STORY={' + ','.join("%d:'%s'" % (i + 1, q(t)) for i, t in enumerate(STORY)) + ",end:'" + END + "'};")
-r("const STORY_ART='1 2 3 4 5 6 7 8 9 10 11 12 13 14 end'.split(' ');", "const STORY_ART=[];   /* no painted story pictures yet: list their keys here when assets/story-<key>.webp exist */")
+r("const STORY_ART='1 2 3 4 5 6 7 8 9 10 11 12 13 14 end'.split(' ');", "const STORY_ART='1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 end'.split(' ');")
 r("'Fourteen planets. Each one runs on a rule of chemistry.'", "'Seventeen worlds. Each one builds the molecules of life.'")
 r("'The Scramblers mixed up the units, the atoms and the formulas. Nothing works the way it should.'", "'The Scramblers mixed up the functional groups, the sugars and the enzymes. Nothing works the way it should.'")
 r("[1,4,7,10,13].forEach((c,i)=>act({k:'planet'", "[1,5,9,13,17].forEach((c,i)=>act({k:'planet'")
 
 # ---- planet pictures: none are painted yet, so the game draws its planets and asks for no missing files.
 #      When assets/planet-<n>.webp exist, list their numbers in PLANET_ART below.
-r("const FB={};", "const PLANET_ART=[];   /* planet numbers that have a painted picture assets/planet-<n>.webp */\nconst hasP=src=>!/^planet-/.test(src)||PLANET_ART.indexOf(+src.slice(7))>=0,pArt=ch=>PLANET_ART.indexOf(+ch)>=0?`<img class=\"art\" src=\"assets/planet-${ch}.webp\" alt=\"\" width=\"112\" height=\"112\" onerror=\"this.remove()\">`:'';\nconst FB={};")
+r("const FB={};", "const PLANET_ART=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17];   /* planet numbers that have a painted picture assets/planet-<n>.webp */\nconst hasP=src=>!/^planet-/.test(src)||PLANET_ART.indexOf(+src.slice(7))>=0,pArt=ch=>PLANET_ART.indexOf(+ch)>=0?`<img class=\"art\" src=\"assets/planet-${ch}.webp\" alt=\"\" width=\"112\" height=\"112\" onerror=\"this.remove()\">`:'';\nconst FB={};")
 r("const icon=(key,src,svg,locked)=>{FB[key]=svg;return `<img", "const icon=(key,src,svg,locked)=>{FB[key]=svg;if(!hasP(src))return svg+(locked?'<span class=\"lk\">🔒</span>':'');return `<img")
 r("function pimg(src){if(!PIMG[src]){", "function pimg(src){if(!hasP(src))return NOIMG;if(!PIMG[src]){")
 r("const PIMG={};", "const PIMG={},NOIMG={complete:false,naturalWidth:0};")
@@ -248,12 +248,13 @@ r("a Scrambler", "an Isomite", None); r("A Scrambler", "An Isomite", None)
 r("Scrambler", "Isomite", None)
 r("Lord Entropy", "Madame Isomer", None)
 r("General Disorder", "Major Misfold", None)
-# ---- pictures: only Mission Control's portrait and the painted ship are shared with Mole-ky Way! now
-r("const POR_ART=['entropy','entropy-mad','entropy-lost','disorder','control','scrambler'];", "const POR_ART=['control'];   /* add 'entropy', 'entropy-mad', 'entropy-lost' (Madame Isomer), 'scrambler' (an Isomite) when assets/por-<key>.webp are painted for this game */")
-r("const POSE_ART=['entropy','ship','scrambler'],", "const POSE_ART=['ship'],")
-r("const hasP=src=>!/^planet-/.test(src)||PLANET_ART.indexOf(+src.slice(7))>=0,", "const NO_ART=['mode-boss','mode-exam'],hasP=src=>NO_ART.indexOf(src)<0&&(!/^planet-/.test(src)||PLANET_ART.indexOf(+src.slice(7))>=0),")
+# ---- pictures: every character has painted art (v1.3). The file names keep the engine's key names: entropy = Madame Isomer, scrambler = an Isomite, disorder = Major Misfold.
+r("const POSE_ART=['entropy','ship','scrambler'],", "const POSE_ART=['entropy','ship','scrambler','disorder'],")
+r("const im=a.pose&&POSE_ART.indexOf('entropy')>=0?pimg('pose-entropy-'+a.pose):null;", "const im=a.mis&&POSE_ART.indexOf('disorder')>=0?pimg('pose-disorder'):a.pose&&POSE_ART.indexOf('entropy')>=0?pimg('pose-entropy-'+a.pose):null;")
+r("if(POSE_ART.indexOf('scrambler')>=0)pimg('pose-scrambler')},0);", "if(POSE_ART.indexOf('scrambler')>=0)pimg('pose-scrambler');if(POSE_ART.indexOf('disorder')>=0)pimg('pose-disorder')},0);")
+r("pimg(boss?'mode-boss':'planet-'+M.p.ch)", "pimg(boss?(M.kind==='exam'?'mode-exam':'mode-boss'):'planet-'+M.p.ch)")
 r("porShip=()=>pa('control')||sprite('ps'+S.ship+S.flame,64,64,()=>{cx.fillStyle='#10204a';cx.fillRect(0,0,64,64);drawShip(32,36,14)});",
-  "porShip=()=>pa('control')||sprite('ps'+S.ship+S.flame,64,64,()=>{cx.fillStyle='#10204a';cx.fillRect(0,0,64,64);drawShip(32,36,14)}),porMis=()=>sprite('pm',64,64,()=>{cx.fillStyle='#2b1c10';cx.fillRect(0,0,64,64);drawBoss({x:32,y:37,R:17,mis:1})});")
+  "porShip=()=>pa('control')||sprite('ps'+S.ship+S.flame,64,64,()=>{cx.fillStyle='#10204a';cx.fillRect(0,0,64,64);drawShip(32,36,14)}),porMis=()=>pa('disorder')||sprite('pm',64,64,()=>{cx.fillStyle='#2b1c10';cx.fillRect(0,0,64,64);drawBoss({x:32,y:37,R:17,mis:1})});")
 r("pose:kind==='boss'?1:0})}else if(p)", "pose:kind==='boss'?1:0,mis:kind==='exam'})}else if(p)")
 r("else drawBoss({x,y,R:r,hp:a.hp})}", "else drawBoss({x,y,R:r,hp:a.hp,mis:a.mis})}")
 # ---- the boss tile on the map: Madame Isomer's two-sided hexagon face

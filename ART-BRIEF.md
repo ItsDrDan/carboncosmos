@@ -1,6 +1,6 @@
 # Carbon Cosmos! art brief
 
-The game works without any of these: it draws its own planets and villains and shows the story as text. The ship, Mission Control, most mode tiles and the badges are shared with Mole-ky Way! and need no new art.
+**Status (2026-12-15): all 53 pictures are painted and in the game (v1.3).** The game still works without any of them: it can draw its own planets and villains and show the story as text. The ship, Mission Control, most mode tiles and the badges are shared with Mole-ky Way! and need no new art.
 
 **53 pictures in all:** 17 planet tiles (A), 18 story pictures (B), 3 logo and tile pictures (C), 12 cast pictures (D), 3 backdrops (E).
 
