@@ -216,6 +216,80 @@ rx(r"const TOUR_STEPS=\[\n[\s\S]*?\]\];", '''const TOUR_STEPS=[
  ['#gallery','🖼 Gallery and sound test: watch the opening again (and the ending, after you beat Lord Entropy), play the music tracks, and see the Captains you have beaten and the high scores on this device.'],
  ['#journey','Your Flight Log: rank, XP, a Hangar with the ship paint, lasers and engine flames you have unlocked, a skill report for each unit (with a 🎯 Drill it button on each skill), badges, and a Proof of practice card: this week’s tally and a code you can send to your instructor.']];''')
 
+# =====================================================================================================
+# THE CAST (v1.1). Carbon Cosmos! has its own villain, minions and second-in-command:
+#   Madame Isomer (a shapeshifter: same atoms, wrong connections), the Isomites (look-alike minions) and
+#   Major Misfold (a tangled protein ribbon, in exam battles). Until their pictures are painted the game
+#   draws all three itself, so Lord Entropy's and the Scramblers' painted pictures are not used here.
+# =====================================================================================================
+# ---- lines that change meaning, not only a name (done before the names are swapped)
+r("'Rules? Order? How dull. Scramblers… mix up everything!'", "'Same atoms, darling. I only moved a few bonds. Isomites… rearrange everything!'")
+r("'The Scramblers mixed up the functional groups, the sugars and the enzymes. Nothing works the way it should.'", "'The Isomites rearranged the functional groups, the sugars and the enzymes. Every molecule looks almost right, and nothing works the way it should.'")
+r("'Pilot, you still know the chemistry. Find the Scrambler carrying the right answer, then fire!'", "'Pilot, look-alikes cannot fool you. Find the Isomite carrying the right answer, then fire!'")
+r("{await say('Lord Entropy',pa('entropy-mad'),'No! Every answer… in order?');await say('Lord Entropy',porBoss('entropy-lost'),'My beautiful mess!')}else await say('Lord Entropy',porBoss('entropy-lost'),'No! Every answer… in order? My beautiful mess!');",
+  "{await say('Madame Isomer',pa('entropy-mad'),'No! You can tell them apart?');await say('Madame Isomer',porBoss('entropy-lost'),'My beautiful look-alikes!')}else await say('Madame Isomer',porBoss('entropy-lost'),'No! You can tell them apart? My beautiful look-alikes!');")
+r("'So the little pilot made it this far. Every unit at once, then. Try to keep order now!'", "'So the little pilot made it this far. Every unit at once, then. Try to tell them apart now!'")
+r("if(kind==='exam'&&pa('disorder')&&!(S.cut||{}).exam){S.cut=S.cut||{};S.cut.exam=1;save();await say('General Disorder',pa('disorder'),'Lord Entropy is busy, pilot. You answer to me. Exam questions, section by section. Do try to keep up.')}",
+  "if(kind==='exam'&&!(S.cut||{}).exam){S.cut=S.cut||{};S.cut.exam=1;save();await say('Major Misfold',porMis(),'Madame Isomer is busy, pilot. You answer to me. Exam questions, unit by unit. Try not to get tangled up.')}")
+r("const TAUNTS=['You will never sort these out!','Order is overrated!','Let’s see you balance this!','My Scramblers never lose!','Nothing adds up anymore!'];",
+  "const TAUNTS=['You will never tell them apart!','Same formula, new shape!','Which one is the real one?','My Isomites never lose!','One formula, many faces!'];")
+r("'👑 Entropy Reversed'", "'👑 Isomer Unmasked'")
+r("'Entering the Entropy Star…'", "'Entering the Hall of Mirrors…'")
+r("Lord Entropy scrambled the chemistry of 17 planets. Free them all!", "Madame Isomer rearranged the molecules of 17 planets. Free them all!", 2)
+r("' Scramblers unscrambled')", "' Isomites sorted out')")
+r("h('No Scramblers were harmed')}${b('They were only unscrambled.')}", "h('No Isomites were harmed')}${b('They were only sorted out.')}")
+r("The Scramblers had swapped every label on Functiona.", "The Isomites had swapped every label on Functiona.")
+r("Lord Entropy’s storm breaks apart. Seventeen worlds shine in order again, and the Carbon Cosmos has a new guardian: you. Entropy never rests, so keep practicing.",
+  "Madame Isomer’s last disguise falls away. On seventeen worlds every atom is back in its right place, and the Carbon Cosmos has a new guardian: you. Look-alikes are everywhere in chemistry, so keep practicing.")
+r("battle Lord Entropy with questions from the whole course. He fights in three phases", "battle Madame Isomer with questions from the whole course. She fights in three phases")
+# ---- names
+r("a Scrambler", "an Isomite", None); r("A Scrambler", "An Isomite", None)
+r("Scrambler", "Isomite", None)
+r("Lord Entropy", "Madame Isomer", None)
+r("General Disorder", "Major Misfold", None)
+# ---- pictures: only Mission Control's portrait and the painted ship are shared with Mole-ky Way! now
+r("const POR_ART=['entropy','entropy-mad','entropy-lost','disorder','control','scrambler'];", "const POR_ART=['control'];   /* add 'entropy', 'entropy-mad', 'entropy-lost' (Madame Isomer), 'scrambler' (an Isomite) when assets/por-<key>.webp are painted for this game */")
+r("const POSE_ART=['entropy','ship','scrambler'],", "const POSE_ART=['ship'],")
+r("const hasP=src=>!/^planet-/.test(src)||PLANET_ART.indexOf(+src.slice(7))>=0,", "const NO_ART=['mode-boss','mode-exam'],hasP=src=>NO_ART.indexOf(src)<0&&(!/^planet-/.test(src)||PLANET_ART.indexOf(+src.slice(7))>=0),")
+r("porShip=()=>pa('control')||sprite('ps'+S.ship+S.flame,64,64,()=>{cx.fillStyle='#10204a';cx.fillRect(0,0,64,64);drawShip(32,36,14)});",
+  "porShip=()=>pa('control')||sprite('ps'+S.ship+S.flame,64,64,()=>{cx.fillStyle='#10204a';cx.fillRect(0,0,64,64);drawShip(32,36,14)}),porMis=()=>sprite('pm',64,64,()=>{cx.fillStyle='#2b1c10';cx.fillRect(0,0,64,64);drawBoss({x:32,y:37,R:17,mis:1})});")
+r("pose:kind==='boss'?1:0})}else if(p)", "pose:kind==='boss'?1:0,mis:kind==='exam'})}else if(p)")
+r("else drawBoss({x,y,R:r,hp:a.hp})}", "else drawBoss({x,y,R:r,hp:a.hp,mis:a.mis})}")
+# ---- the boss tile on the map: Madame Isomer's two-sided hexagon face
+rx(r"const BOSS_SVG='<svg[^\n]*?</svg>';", lambda m: "const BOSS_SVG='" + '<svg viewBox="0 0 52 52" aria-hidden="true"><path d="M26 4L45 15v22L26 48z" fill="#d6409f"/><path d="M26 4L7 15v22l19 11z" fill="#1fb5a8"/><path d="M26 4L45 15v22L26 48 7 37V15z" fill="none" stroke="#1c1030" stroke-width="2" stroke-linejoin="round"/><path d="M26 7v38" stroke="#fff" stroke-width="1.2" stroke-dasharray="3 2.5"/><ellipse cx="17.5" cy="24" rx="5" ry="3.4" fill="#fff" stroke="#1c1030" stroke-width="1.2"/><ellipse cx="34.5" cy="24" rx="5" ry="3.4" fill="#fff" stroke="#1c1030" stroke-width="1.2"/><circle cx="17.5" cy="24" r="2.3" fill="#d6409f"/><circle cx="34.5" cy="24" r="2.3" fill="#1fb5a8"/><circle cx="17.5" cy="24" r="1"/><circle cx="34.5" cy="24" r="1"/><path d="M20 35q6 5 13-1" fill="none" stroke="#ff5d8f" stroke-width="2.4" stroke-linecap="round"/></svg>' + "';")
+# ---- Isomites are look-alikes: every Isomite in a wave has the same body, and their antennae end in hexagons
+r("SPECIES[(((state.q&&state.q.ch)||0)+a.i)%5]", "SPECIES[(((state.q&&state.q.ch)||0)+((M&&M.i)||0))%5]")
+r("cx.fillStyle='#ffe36b';cx.beginPath();cx.arc(ex,ty*s-s*.05,s*.15,0,7);cx.fill();cx.lineWidth=s*.05;cx.stroke()});",
+  "cx.fillStyle='#ffe36b';cx.beginPath();for(let q=0;q<6;q++)cx.lineTo(ex+Math.cos(q*1.0472+.5236)*s*.19,ty*s-s*.05+Math.sin(q*1.0472+.5236)*s*.19);cx.closePath();cx.fill();cx.lineWidth=s*.05;cx.stroke()});")
+# ---- the boss drawing: Madame Isomer (a hexagon face in two mirror-image halves) and, in exam battles, Major Misfold (a tangled ribbon ball in a cap)
+NEW_BOSS = r"""function drawBoss(o){const R=o?o.R:Math.min(G.w*.15,G.h*.2),x=o?o.x:G.w/2,y=(o?o.y:G.h*.22)+(RM?0:Math.sin(G.t*1.3)*R*.07),hpF=o?(o.hp==null?1:o.hp):Math.max(0,M.hp)/M.maxHp,t=RM?0:G.t,mis=o?!!o.mis:!!(M&&M.kind==='exam'),hit=!o&&G.bossHit>.5,look=o?0:cl((G.ship.x-.5)*3);if(!o&&G.bossDead>1.6)return;cx.save();cx.translate(x+(!o&&G.bossHit&&!RM?Math.sin(G.t*70)*5*G.bossHit:0),y);if(!o&&G.bossDead)cx.globalAlpha=Math.max(0,1-G.bossDead/1.6);cx.lineJoin='round';cx.lineCap='round';
+ const ga=cx.globalAlpha,dk='#1c1030',aura=c=>{const au=cx.createRadialGradient(0,0,R*.5,0,0,R*2.3);au.addColorStop(0,hexA(c,.45));au.addColorStop(1,hexA(c,0));cx.fillStyle=au;cx.beginPath();cx.arc(0,0,R*2.3,0,7);cx.fill()},
+  cracks=()=>{if(hpF>.66)return;cx.strokeStyle='rgba(255,236,170,.8)';cx.lineWidth=R*.035;const cr=[[[-.95,.1],[-.75,.3],[-.8,.5]],[[.9,-.3],[1.02,-.05],[.85,.2]],[[-.2,.6],[0,.74],[.15,.64],[.3,.78]],[[.3,-.8],[.45,-.65],[.38,-.5]],[[-.7,-.55],[-.85,-.35]]];cr.slice(0,hpF<=.33?5:2).forEach(pts=>{cx.beginPath();pts.forEach(([px,py],i)=>i?cx.lineTo(px*R,py*R):cx.moveTo(px*R,py*R));cx.stroke()})};
+ if(mis){/* Major Misfold */const c1=hpF>.66?'#f2a23a':hpF>.33?'#ea7f3a':'#d9534a',c2=shade(c1,-55),c3=shade(c1,50);aura(c1);
+  cx.strokeStyle=c1;cx.lineWidth=R*.15;[-1,1].forEach(k=>{cx.beginPath();cx.moveTo(k*R*.9,R*.5);cx.quadraticCurveTo(k*R*1.65,R*(.5+Math.sin(t*2+k)*.1),k*R*1.45,R*1.02);cx.stroke()});
+  const g=cx.createRadialGradient(-R*.35,-R*.35,R*.1,0,0,R*1.25);g.addColorStop(0,hit?'#fff':c3);g.addColorStop(.6,c1);g.addColorStop(1,c2);cx.fillStyle=g;cx.beginPath();cx.arc(0,0,R*1.1,0,7);cx.fill();
+  cx.save();cx.beginPath();cx.arc(0,0,R*1.06,0,7);cx.clip();cx.lineWidth=R*.15;[[c3,0],[shade(c1,-26),1.3],[c3,2.5],[shade(c1,-26),3.9]].forEach(([c,r0],i)=>{const a=r0+Math.sin(t*.6+i)*.12;cx.strokeStyle=c;cx.beginPath();cx.moveTo(Math.cos(a)*R*1.2,Math.sin(a)*R*1.2);cx.bezierCurveTo(Math.cos(a+1.9)*R*.3,Math.sin(a+1.9)*R*1.3,Math.cos(a+3.6)*R*1.3,Math.sin(a+3.6)*R*.2,Math.cos(a+2.6)*R*1.2,Math.sin(a+2.6)*R*1.2);cx.stroke()});cx.restore();
+  cx.strokeStyle=dk;cx.lineWidth=R*.07;cx.beginPath();cx.arc(0,0,R*1.1,0,7);cx.stroke();cracks();
+  /* cap */cx.strokeStyle=dk;cx.lineWidth=R*.06;cx.fillStyle='#2e5d57';cx.beginPath();cx.ellipse(0,-R*.78,R*.78,R*.5,0,Math.PI,6.2832);cx.closePath();cx.fill();cx.stroke();cx.fillStyle='#1f3f3b';cx.beginPath();cx.ellipse(0,-R*.76,R*.98,R*.13,0,0,7);cx.fill();cx.stroke();cx.fillStyle='#ffe36b';cx.beginPath();cx.arc(0,-R*1.02,R*.11,0,7);cx.fill();cx.lineWidth=R*.04;cx.stroke();
+  eye(-R*.4,-R*.2,R*.27,look,false,dk);eye(R*.42,-R*.24,R*.2,look,false,dk);
+  cx.strokeStyle=dk;cx.lineWidth=R*.09;cx.beginPath();cx.moveTo(-R*.75,-R*.56);cx.lineTo(-R*.2,-R*.44);cx.moveTo(R*.72,-R*.56);cx.lineTo(R*.24,-R*.46);cx.stroke();
+  cx.lineWidth=R*.08;cx.beginPath();cx.moveTo(-R*.42,R*.46);cx.quadraticCurveTo(-R*.2,R*.3,0,R*.46);cx.quadraticCurveTo(R*.2,R*.62,R*.42,R*.44);cx.stroke();
+  cx.restore();return}
+ /* Madame Isomer (drawn a little smaller: her tiara and rings need the room) */cx.translate(0,R*.22);cx.scale(.74,.74);const cA=hpF>.66?'#1fb5a8':hpF>.33?'#2a9fd0':'#d9534a',cB=hpF>.66?'#d6409f':hpF>.33?'#a04fc4':'#8f2f3a',hex=(r,rot)=>{cx.beginPath();for(let i=0;i<6;i++){const a=i*1.0472+rot;cx.lineTo(Math.cos(a)*r,Math.sin(a)*r)}cx.closePath()};
+ aura(cB);cx.lineWidth=R*.07;cx.strokeStyle=hexA(cA,.6);hex(R*1.72,t*.25);cx.stroke();cx.strokeStyle=hexA(cB,.6);hex(R*1.72,-t*.25);cx.stroke();
+ cx.save();hex(R*1.22,1.5708);cx.clip();const gl=cx.createLinearGradient(-R*1.2,-R,0,R);gl.addColorStop(0,shade(cA,50));gl.addColorStop(1,cA);cx.fillStyle=hit?'#fff':gl;cx.fillRect(-R*1.3,-R*1.3,R*1.3,R*2.6);const gr=cx.createLinearGradient(0,-R,R*1.2,R);gr.addColorStop(0,cB);gr.addColorStop(1,shade(cB,-40));cx.fillStyle=hit?'#fff':gr;cx.fillRect(0,-R*1.3,R*1.3,R*2.6);cx.fillStyle='rgba(255,255,255,.2)';cx.beginPath();cx.ellipse(-R*.55,-R*.66,R*.34,R*.1,-.5,0,7);cx.fill();cx.restore();
+ cx.strokeStyle=dk;cx.lineWidth=R*.07;hex(R*1.22,1.5708);cx.stroke();
+ cx.strokeStyle='rgba(255,255,255,.75)';cx.lineWidth=R*.04;cx.setLineDash([R*.12,R*.1]);cx.beginPath();cx.moveTo(0,-R*1.16);cx.lineTo(0,R*1.16);cx.stroke();cx.setLineDash([]);cracks();
+ /* tiara */[[-.52,-1.2,.13],[0,-1.46,.19],[.52,-1.2,.13]].forEach(([gx,gy,gs])=>{cx.save();cx.translate(gx*R,gy*R);hex(gs*R,0);cx.fillStyle='#ffe36b';cx.fill();cx.lineWidth=R*.04;cx.strokeStyle=dk;cx.stroke();cx.restore()});
+ [-1,1].forEach(k=>{const ex=k*R*.5,ey=-R*.12,ew=R*.3,eh=R*.2,px=ex+look*ew*.3;cx.fillStyle='#fff';cx.beginPath();cx.ellipse(ex,ey,ew,eh,0,0,7);cx.fill();cx.strokeStyle=dk;cx.lineWidth=R*.05;cx.stroke();
+  cx.fillStyle=k<0?cB:cA;cx.beginPath();cx.arc(px,ey,eh*.8,0,7);cx.fill();cx.fillStyle=dk;cx.beginPath();cx.arc(px,ey,eh*.4,0,7);cx.fill();cx.fillStyle='#fff';cx.beginPath();cx.arc(px-eh*.25,ey-eh*.25,eh*.18,0,7);cx.fill();
+  cx.strokeStyle=dk;cx.lineWidth=R*.08;cx.beginPath();cx.moveTo(ex-k*ew*1.05,ey-eh*.15);cx.quadraticCurveTo(ex,ey-eh*1.55,ex+k*ew*1.3,ey-eh*.7);cx.stroke();
+  cx.lineWidth=R*.06;cx.beginPath();cx.moveTo(ex-k*ew*.9,ey-eh*(hpF<=.33?1.75:2.1));cx.quadraticCurveTo(ex+k*ew*.2,ey-eh*(hpF<=.33?2.2:2.9),ex+k*ew*1.2,ey-eh*(hpF<=.33?3.1:2.3));cx.stroke()});
+ cx.fillStyle='#ff5d8f';cx.strokeStyle=dk;cx.lineWidth=R*.05;cx.beginPath();cx.moveTo(-R*.32,R*.52);cx.quadraticCurveTo(0,R*(hpF<=.33?.44:.76),R*.36,R*.44);cx.quadraticCurveTo(0,R*(hpF<=.33?.54:.58),-R*.32,R*.52);cx.closePath();cx.fill();cx.stroke();
+ /* look-alike atoms in orbit, in mirror-image pairs */for(let i=0;i<3;i++){const a=t*.8+i*2.0944,front=Math.sin(a)>0;[1,-1].forEach(k=>{cx.globalAlpha=ga*(front?1:.4);cx.fillStyle=['#ffe36b','#8ff5e2','#ff9c8f'][i];cx.beginPath();cx.arc(k*Math.cos(a)*R*1.95,Math.sin(a)*R*.45+R*.1,R*(front?.085:.06),0,7);cx.fill()})}
+ cx.restore()}"""
+rx(r"function drawBoss\(o\)\{[\s\S]*?\n cx\.restore\(\)\}", lambda m: NEW_BOSS)
+
 io.open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf8').write(s)
 left = sorted(set(re.findall(r"[^\n]{0,40}(?:\b14\b|[Cc]hapter)[^\n]{0,40}", re.sub(r'/\*[\s\S]*?\*/', '', s[s.index('<body'):]))))
 print('index.html written: %d KB. Lines still saying 14 or "chapter" outside comments: %d (see --left)' % (len(s) // 1024, len(left)))

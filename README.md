@@ -4,7 +4,7 @@ Space-shooter review for all of **CHEM 3B**. It is the sister game of [Mole-ky W
 
 - 17 planets, one per CHEM 3B unit on the Study Hub (unit 1, functional groups, to unit 17, amino acid metabolism).
 - Questions come from the shared question bank (`questionbank/qb.js`, tags `3B-1` to `3B-17`). The boss and Flight School use the Final Boss 3B bank (`final-exam-3b`).
-- Same cast as Mole-ky Way!: the S.S. Avogadro, the Scramblers, General Disorder and Lord Entropy.
+- Same ship (the S.S. Avogadro) and Mission Control, but its own villains: Madame Isomer (a shapeshifter: same atoms, wrong connections), her look-alike Isomites, and Major Misfold in exam battles. The game draws all three itself until their pictures are painted.
 
 ## This page is built, not edited
 
@@ -28,6 +28,7 @@ python3 tools/port-from-molekyway.py
 | 🔢 New numbers templates and the chemistry-as-action waves | None yet (`GEN` is empty) |
 | Exam 1 / Exam 2 section maps | None yet (`EXSETS` is empty): pick units, or all 17 for the final |
 | Class board | Off. It makes no network request. Mole-ky Way!'s board lives in the Class Game's Firebase project, and this game needs its own approved place first |
+| Villains | Madame Isomer, the Isomites and Major Misfold (the cast section of the port script). Drawn by the game; the Mole-ky Way! villain pictures are not in this repo |
 | Planet and story pictures | Not painted yet: planets are drawn by the game and the story is text. See `ART-BRIEF.md` |
 | Figure drawing (`fbx.js`, `fbx.css`) | Copies of `textbook/js/fbx.js` and `textbook/css/widget-base.css` (the CHEM 3B textbook's version, which draws skeletal structures) |
 
@@ -37,4 +38,5 @@ python3 tools/port-from-molekyway.py
 
 ## Version history
 
+- **1.1** (2026-12-15): its own cast. Madame Isomer replaces Lord Entropy, Isomites replace the Scramblers, Major Misfold replaces General Disorder. New story lines, taunts and drawings; the old villain pictures are removed.
 - **1.0** (2026-12-15): first build, ported from Mole-ky Way! v1.24.1.

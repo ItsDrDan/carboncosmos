@@ -1,6 +1,6 @@
 # Carbon Cosmos! art brief
 
-The game works without any of these: it draws its own planets and shows the story as text. Everything else (ship, Scramblers, Lord Entropy, General Disorder, Mission Control, backdrops, mode tiles, badges) is shared with Mole-ky Way!.
+The game works without any of these: it draws its own planets and shows the story as text. The ship, Mission Control, the backdrops, most mode tiles and the badges are shared with Mole-ky Way!. The villains are this game's own (section D); until they are painted the game draws them itself.
 
 **Style for every picture:** the same flat cartoon style as the Mole-ky Way! art: thick dark-navy outlines, bright flat colors, small white sparkles, deep navy space behind. No words, letters, numbers or chemical formulas in any picture. Friendly, not scary.
 
@@ -49,15 +49,45 @@ Each one: a wide scene, 1536 × 1024 PNG, no transparency. File names `story-1.p
 15. Mitochon: a power station shaped like a bean, glowing, with sparks.
 16. Ketona: a conveyor belt cutting a long chain into pairs.
 17. Ureon: a river looping in a circle and flowing clean out to sea.
-18. Ending: all 17 planets in a calm arc, the rocket in front, the purple storm cloud breaking apart far behind.
+18. Ending: all 17 planets in a calm arc, the rocket in front, Madame Isomer's two-colored hexagon mask cracking apart far behind.
 
 ## C. Optional: its own logo and share picture
 
 Until these exist the game uses the Mole-ky Way! logo and share picture (neither has words on it).
 
 - `logo.png`: round badge, 512 × 512, transparent outside the circle. The flask rocket flying past a planet covered in hexagons, with a twisted-ladder (double helix) trail behind the rocket in place of the star trail.
-- `share.jpg`: 1200 × 630. The flask rocket, five Scramblers, the purple storm cloud, and a row of planets that includes a hexagon planet, a ringed bead planet and a twisted-ladder planet.
+- `share.jpg`: 1200 × 630. The flask rocket, five Isomites, Madame Isomer, and a row of planets that includes a hexagon planet, a ringed bead planet and a twisted-ladder planet.
+
+## D. The cast (13 pictures)
+
+Carbon Cosmos! has its own villains. Same style as the Mole-ky Way! cast: flat cartoon, thick dark-navy outlines, no words, transparent background.
+
+**Madame Isomer**, the villain. A shapeshifter: same atoms, wrong connections. An elegant hexagon-shaped face split down the middle into two mirror-image halves, teal on her left and magenta on her right, with one magenta eye and one teal eye (each on the opposite color), long lashes, a sly smile and a small tiara of three gold hexagons. Two thin hexagon rings turn around her. She is vain and calm, never a monster.
+
+**Isomites**, her minions. Small one-eyed or two-eyed creatures, like the Scramblers in size, but they come in sets that look almost the same (same body, different color), and their antennae end in small gold hexagons.
+
+**Major Misfold**, her second-in-command (exam battles). A round ball of tangled orange protein ribbon with a grumpy face, one eye bigger than the other, a crooked mouth, two loose ribbon arms and a dark green officer's cap with a gold button.
+
+| File | Size | Picture |
+|---|---|---|
+| `por-entropy.png` | 256 × 256 | Madame Isomer, face only, sly smile (talking portrait) |
+| `por-entropy-mad.png` | 256 × 256 | Madame Isomer, shocked, the two halves slipping apart a little |
+| `por-entropy-lost.png` | 256 × 256 | Madame Isomer, defeated, cracks across the mask, tiara crooked |
+| `por-scrambler.png` | 256 × 256 | one Isomite, cheeky grin |
+| `por-disorder.png` | 256 × 256 | Major Misfold, face only, frowning |
+| `pose-entropy-1.png` | 1024 × 1024 | Madame Isomer, full figure, arms wide, commanding |
+| `pose-entropy-2.png` | 1024 × 1024 | Madame Isomer arriving, rings spinning fast |
+| `pose-entropy-3.png` | 1024 × 1024 | Madame Isomer cracked and fading |
+| `pose-scrambler.png` | 1024 × 512 | one Isomite, two frames side by side: calm, then mid-wiggle |
+| `pose-disorder.png` | 1024 × 1024 | Major Misfold, full figure, arms crossed |
+| `mode-boss.png` | 512 × 512 round badge | Madame Isomer's face on a dark purple sky |
+| `mode-exam.png` | 512 × 512 round badge | Major Misfold holding a clipboard and pencil |
+| `share.jpg` | 1200 × 630 | see section C |
+
+The file names keep the engine's old key names (`entropy`, `scrambler`, `disorder`) so the same code runs both games.
 
 ## After the art arrives
+
+For the cast: add the portrait keys to `POR_ART`, the pose keys to `POSE_ART` and take the tile names out of `NO_ART`, all in the cast section of `tools/port-from-molekyway.py`.
 
 Convert to WebP into `assets/` (planet tiles 256 px, story pictures 1280 px wide). Then in `tools/port-from-molekyway.py` list the planet numbers in `PLANET_ART` and the story keys in `STORY_ART`, and run the three build commands in the README.
