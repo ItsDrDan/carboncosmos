@@ -26,7 +26,7 @@ python3 tools/port-from-molekyway.py
 |---|---|
 | Planets | 17, labelled "Unit" |
 | 🔢 New numbers templates and the chemistry-as-action waves | None yet (`GEN` is empty) |
-| Exam 1 / Exam 2 section maps | None yet (`EXSETS` is empty): pick units, or all 17 for the final |
+| Exam maps | Four exams: Exam 1 = Units 1–4, Exam 2 = 5–8, Exam 3 = 9–12, Exam 4 = 13–17, one scored section per unit (`EXSETS` in the port script). Set from the topics of the Fall 2025 exams; no exam questions are in the game |
 | Class board | Off. It makes no network request. Mole-ky Way!'s board lives in the Class Game's Firebase project, and this game needs its own approved place first |
 | Villains | Madame Isomer, the Isomites and Major Misfold (the cast section of the port script). Drawn by the game; the Mole-ky Way! villain pictures are not in this repo |
 | Planet and story pictures | Not painted yet: planets are drawn by the game and the story is text. See `ART-BRIEF.md` |
@@ -38,5 +38,6 @@ python3 tools/port-from-molekyway.py
 
 ## Version history
 
+- **1.2** (2026-12-15): Exam 1 to Exam 4 buttons in the Exam Prep Battle, scored unit by unit. Test links `?exam=e1` to `?exam=e4`.
 - **1.1** (2026-12-15): its own cast. Madame Isomer replaces Lord Entropy, Isomites replace the Scramblers, Major Misfold replaces General Disorder. New story lines, taunts and drawings; the old villain pictures are removed.
 - **1.0** (2026-12-15): first build, ported from Mole-ky Way! v1.24.1.

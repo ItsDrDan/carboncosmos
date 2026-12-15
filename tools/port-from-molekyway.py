@@ -151,9 +151,9 @@ r("if(gi){k2.globalAlpha=Math.min(1,a.g);k2.drawImage(gi,x-r,yy-r,r*2,r*2);k2.gl
 rx(r"const GEN=\{1:\[\[[^\n]*\n", "const GEN={};   /* CHEM 3B has no 🔢 New numbers templates yet */\n")
 
 # ---- exam battles: no fixed Exam 1 / Exam 2 section maps for CHEM 3B yet, so the picker is the final or your own units
-rx(r"const EXSETS=\{1:\{name:'Exam 1'[\s\S]*?\n(?=const exSet=)", "const EXSETS={};   /* add {n:{name,chs,label,secs}} here when the CHEM 3B exam outlines are ready */\n")
+rx(r"const EXSETS=\{1:\{name:'Exam 1'[\s\S]*?\n(?=const exSet=)", "/* The four CHEM 3B exams: which units each one covers (from the topics of Dr. Dan's Fall 2025 exams and the Exam 4 study guide; topics only, no exam questions). One scored section per unit, in order. */\nconst EXU=(n,ct)=>[PLANETS[n-1].title+' (Unit '+n+')',(k,c)=>c===n,ct];\nconst EXSETS={1:{name:'Exam 1',chs:[1,2,3,4],label:'Units 1–4',secs:[EXU(1,3),EXU(2,4),EXU(3,3),EXU(4,4)]},2:{name:'Exam 2',chs:[5,6,7,8],label:'Units 5–8',secs:[EXU(5,4),EXU(6,3),EXU(7,4),EXU(8,3)]},3:{name:'Exam 3',chs:[9,10,11,12],label:'Units 9–12',secs:[EXU(9,4),EXU(10,3),EXU(11,4),EXU(12,3)]},4:{name:'Exam 4',chs:[13,14,15,16,17],label:'Units 13–17',secs:[EXU(13,3),EXU(14,3),EXU(15,3),EXU(16,3),EXU(17,2)]}};\n")
 r("${[1,2].map(n=>`<button type=\"button\" class=\"dd-btn-quiet\" data-set=\"${n}\"", "${Object.keys(EXSETS).map(n=>`<button type=\"button\" class=\"dd-btn-quiet\" data-set=\"${n}\"")
-r('<small class="exnote">Exam 1 and Exam 2 battles follow the sections of the real exam, in order, and score each section. Every exam battle includes 🎓 final-exam-level questions.</small>', '<small class="exnote">Every exam battle includes 🎓 final-exam-level questions.</small>')
+r('<small class="exnote">Exam 1 and Exam 2 battles follow the sections of the real exam, in order, and score each section. Every exam battle includes 🎓 final-exam-level questions.</small>', '<small class="exnote">Exam 1 to Exam 4 battles go unit by unit, in order, and score each unit. Every exam battle includes 🎓 final-exam-level questions.</small>')
 r('Pick Exam 1, Exam 2, the final or your own chapters, and battle General Disorder.', 'Pick the units on your next exam (or all 17 for the final), and battle General Disorder.')
 
 # ---- counts and wording: 17 planets, "units" not "chapters"
@@ -233,6 +233,7 @@ r("if(kind==='exam'&&pa('disorder')&&!(S.cut||{}).exam){S.cut=S.cut||{};S.cut.ex
   "if(kind==='exam'&&!(S.cut||{}).exam){S.cut=S.cut||{};S.cut.exam=1;save();await say('Major Misfold',porMis(),'Madame Isomer is busy, pilot. You answer to me. Exam questions, unit by unit. Try not to get tangled up.')}")
 r("const TAUNTS=['You will never sort these out!','Order is overrated!','Let’s see you balance this!','My Scramblers never lose!','Nothing adds up anymore!'];",
   "const TAUNTS=['You will never tell them apart!','Same formula, new shape!','Which one is the real one?','My Isomites never lose!','One formula, many faces!'];")
+r("'Phase 2 · The storm grows'", "'Phase 2 · The mirrors multiply'")
 r("'👑 Entropy Reversed'", "'👑 Isomer Unmasked'")
 r("'Entering the Entropy Star…'", "'Entering the Hall of Mirrors…'")
 r("Lord Entropy scrambled the chemistry of 17 planets. Free them all!", "Madame Isomer rearranged the molecules of 17 planets. Free them all!", 2)
