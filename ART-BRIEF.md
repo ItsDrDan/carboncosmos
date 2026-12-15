@@ -1,6 +1,21 @@
 # Carbon Cosmos! art brief
 
-The game works without any of these: it draws its own planets and shows the story as text. The ship, Mission Control, the backdrops, most mode tiles and the badges are shared with Mole-ky Way!. The villains are this game's own (section D); until they are painted the game draws them itself.
+The game works without any of these: it draws its own planets and villains and shows the story as text. The ship, Mission Control, most mode tiles and the badges are shared with Mole-ky Way! and need no new art.
+
+**53 pictures in all:** 17 planet tiles (A), 18 story pictures (B), 3 logo and tile pictures (C), 12 cast pictures (D), 3 backdrops (E).
+
+**Best order:** D (the cast) first, because the story pictures, backdrops and share picture all show the characters. Then E, A, B, C.
+
+## How to use this with ChatGPT
+
+1. Start one chat. Attach two or three Mole-ky Way! pictures as the style guide (for example `por-control.webp`, `mode-school.webp` and `bg-galaxy.webp` from `molekyway/assets`).
+2. Paste the style block below once.
+3. Ask for one picture per message. Paste the row or line for that picture and its size. For a character, attach the first approved picture of that character each time so the look stays the same.
+4. Save each file under the name in the brief and drop them all in one folder.
+
+**Style block to paste:**
+
+> Draw in the same style as the attached pictures: flat cartoon, thick dark-navy outlines, bright flat colors with simple shading, small white four-point sparkles, deep navy space behind. Friendly, not scary. No words, letters, numbers, labels or chemical formulas anywhere in the picture. Keep the main subject centered with a little empty space around it.
 
 **Style for every picture:** the same flat cartoon style as the Mole-ky Way! art: thick dark-navy outlines, bright flat colors, small white sparkles, deep navy space behind. No words, letters, numbers or chemical formulas in any picture. Friendly, not scary.
 
@@ -51,14 +66,17 @@ Each one: a wide scene, 1536 × 1024 PNG, no transparency. File names `story-1.p
 17. Ureon: a river looping in a circle and flowing clean out to sea.
 18. Ending: all 17 planets in a calm arc, the rocket in front, Madame Isomer's two-colored hexagon mask cracking apart far behind.
 
-## C. Optional: its own logo and share picture
+## C. Logo, share picture and one tile (3 pictures)
 
 Until these exist the game uses the Mole-ky Way! logo and share picture (neither has words on it).
 
 - `logo.png`: round badge, 512 × 512, transparent outside the circle. The flask rocket flying past a planet covered in hexagons, with a twisted-ladder (double helix) trail behind the rocket in place of the star trail.
 - `share.jpg`: 1200 × 630. The flask rocket, five Isomites, Madame Isomer, and a row of planets that includes a hexagon planet, a ringed bead planet and a twisted-ladder planet.
+- `mode-rogue.png`: round badge, 512 × 512, gold rim, transparent outside the circle. One Isomite caught in a round blue target sight. (The game now shows the Mole-ky Way! red alien here.)
 
-## D. The cast (13 pictures)
+The logo is also the game's tile on the Study Hub.
+
+## D. The cast (12 pictures)
 
 Carbon Cosmos! has its own villains. Same style as the Mole-ky Way! cast: flat cartoon, thick dark-navy outlines, no words, transparent background.
 
@@ -79,12 +97,21 @@ Carbon Cosmos! has its own villains. Same style as the Mole-ky Way! cast: flat c
 | `pose-entropy-2.png` | 1024 × 1024 | Madame Isomer arriving, rings spinning fast |
 | `pose-entropy-3.png` | 1024 × 1024 | Madame Isomer cracked and fading |
 | `pose-scrambler.png` | 1024 × 512 | one Isomite, two frames side by side: calm, then mid-wiggle |
-| `pose-disorder.png` | 1024 × 1024 | Major Misfold, full figure, arms crossed |
+| `pose-disorder.png` | 1024 × 1024 | Major Misfold, full figure, arms crossed (needs a small code change to show; I will add it when the picture arrives) |
 | `mode-boss.png` | 512 × 512 round badge | Madame Isomer's face on a dark purple sky |
 | `mode-exam.png` | 512 × 512 round badge | Major Misfold holding a clipboard and pencil |
-| `share.jpg` | 1200 × 630 | see section C |
 
 The file names keep the engine's old key names (`entropy`, `scrambler`, `disorder`) so the same code runs both games.
+
+## E. Backdrops (3 pictures)
+
+Wide scenes with no characters, 1536 × 1024 PNG, no transparency. Keep the lower third dark and plain: the dialogue box sits there. The Mole-ky Way! backdrops are used until these exist.
+
+| File | Picture |
+|---|---|
+| `bg-galaxy.png` | The calm Carbon Cosmos: deep navy space, a soft arc of star dust shaped like a loose double helix across the top, a few tiny hexagon-shaped stars among the sparkles |
+| `bg-storm.png` | Madame Isomer's Hall of Mirrors: the same sky, with teal and magenta mirror shards floating in from the top right, each shard reflecting a slightly different copy of the same small planet |
+| `bg-base.png` | Mission Control: the inside of a round space-station window frame (blue-grey metal, rivets) looking out at two or three of the planets; one planet has hexagon plates and one has a bead ring |
 
 ## After the art arrives
 
