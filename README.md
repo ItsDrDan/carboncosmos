@@ -1,0 +1,40 @@
+# Carbon Cosmos!
+
+Space-shooter review for all of **CHEM 3B**. It is the sister game of [Mole-ky Way!](https://itsdrdan.github.io/molekyway/) (CHEM 3A) and runs on the same engine.
+
+- 17 planets, one per CHEM 3B unit on the Study Hub (unit 1, functional groups, to unit 17, amino acid metabolism).
+- Questions come from the shared question bank (`questionbank/qb.js`, tags `3B-1` to `3B-17`). The boss and Flight School use the Final Boss 3B bank (`final-exam-3b`).
+- Same cast as Mole-ky Way!: the S.S. Avogadro, the Scramblers, General Disorder and Lord Entropy.
+
+## This page is built, not edited
+
+`index.html` is made by a script from `../molekyway/index.html`:
+
+```bash
+python3 tools/port-from-molekyway.py
+~/.local/node/bin/node tools/build-snapshot.js
+~/.local/node/bin/node tools/check.js
+```
+
+- **Change this game's own text** (planet names, Captains, story, tour, reference panel) in `tools/port-from-molekyway.py`, then run the three commands.
+- **Change the engine** in Mole-ky Way!, then run the three commands here to carry the fix over. The port stops and names the line if a replacement no longer matches.
+- `tools/build-snapshot.js` writes the offline questions (5 per unit) and the first lesson video of each unit into the page.
+
+## What is different from Mole-ky Way!
+
+| Piece | Here |
+|---|---|
+| Planets | 17, labelled "Unit" |
+| 🔢 New numbers templates and the chemistry-as-action waves | None yet (`GEN` is empty) |
+| Exam 1 / Exam 2 section maps | None yet (`EXSETS` is empty): pick units, or all 17 for the final |
+| Class board | Off. It makes no network request. Mole-ky Way!'s board lives in the Class Game's Firebase project, and this game needs its own approved place first |
+| Planet and story pictures | Not painted yet: planets are drawn by the game and the story is text. See `ART-BRIEF.md` |
+| Figure drawing (`fbx.js`, `fbx.css`) | Copies of `textbook/js/fbx.js` and `textbook/css/widget-base.css` (the CHEM 3B textbook's version, which draws skeletal structures) |
+
+## Test links
+
+`?cine=0` skips the story scenes. `?planet=6` starts that unit's mission. `?boss=1`, `?school=1`, `?exam=1-8`.
+
+## Version history
+
+- **1.0** (2026-12-15): first build, ported from Mole-ky Way! v1.24.1.
