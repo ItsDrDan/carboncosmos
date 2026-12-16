@@ -616,7 +616,8 @@ const capOf=()=>(M&&M.kind==='planet'&&CAPS[M.ch])||null,capName=()=>{const c=ca
 /* 🏆 High scores: a top five for each planet, the Daily Mission and the two big battles. Kept on this device only. The starting names are the villains. */
 const HS_SEED=[['ISO',1500],['MIS',1100],['MIT',800],['MOL',500],['AVO',250]],HS_MUL={daily:.6,boss:2.4,exam:2};
 const hsKey=()=>!M?'':M.kind==='planet'?'p'+M.ch:(M.kind==='daily'||M.kind==='boss'||M.kind==='exam')?M.kind:'';
-const hsList=k=>((S.hs||{})[k]||HS_SEED.map(e=>[e[0],Math.round(e[1]*(HS_MUL[k]||1)/10)*10])).slice().sort((a,b)=>b[1]-a[1]).slice(0,5);
+const HS_OLD={ENT:['ISO',1500],DIS:['MIS',1100],SCR:['MIT',800]},hsSeedPts=(pts,k)=>Math.round(pts*(HS_MUL[k]||1)/10)*10;
+const hsList=k=>((S.hs||{})[k]||HS_SEED.map(e=>[e[0],hsSeedPts(e[1],k)])).map(e=>{const o=HS_OLD[e[0]];return o&&!e[2]&&e[1]===hsSeedPts(o[1],k)?[o[0],e[1]]:e}).sort((a,b)=>b[1]-a[1]).slice(0,5);
 const hsTitle=k=>k==='daily'?'Daily Mission':k==='boss'?'Madame Isomer':k==='exam'?'Exam battle':(planet(+k.slice(1))||{}).name||k;
 const hsIni=v=>String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,3);
 function hsAdd(k,score){if(!k||!(score>0))return -1;const l=hsList(k);if(l.length>=5&&score<=l[4][1])return -1;l.forEach(e=>e.length=2);l.push([S.ini||'YOU',score,1]);l.sort((a,b)=>b[1]-a[1]);l.length=Math.min(5,l.length);S.hs=S.hs||{};S.hs[k]=l;return l.findIndex(e=>e[2])}

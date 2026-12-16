@@ -301,6 +301,12 @@ r("PLANETS.forEach((p,i)=>{const j=i%7;act({k:'planet',ch:p.ch,x:.1+j*.133,y:(i<
 r("HS_SEED=[['ENT',1500],['DIS',1100],['SCR',800],", "HS_SEED=[['ISO',1500],['MIS',1100],['MIT',800],")
 # (v1.3.2's scene-button fix now lives in Mole-ky Way! itself, v1.24.2, so it ports over with the engine.)
 
+# v1.4.1: a board saved before v1.3.2 kept the old filler rows (ENT, DIS, SCR), because the filler rows are saved
+# with the board the first time a score goes on it. A row is an old filler row when its name and its score both
+# match the old starting row for that board; those now show (and save) as ISO, MIS, MIT.
+r("const hsList=k=>((S.hs||{})[k]||HS_SEED.map(e=>[e[0],Math.round(e[1]*(HS_MUL[k]||1)/10)*10])).slice().sort((a,b)=>b[1]-a[1]).slice(0,5);",
+  "const HS_OLD={ENT:['ISO',1500],DIS:['MIS',1100],SCR:['MIT',800]},hsSeedPts=(pts,k)=>Math.round(pts*(HS_MUL[k]||1)/10)*10;\nconst hsList=k=>((S.hs||{})[k]||HS_SEED.map(e=>[e[0],hsSeedPts(e[1],k)])).map(e=>{const o=HS_OLD[e[0]];return o&&!e[2]&&e[1]===hsSeedPts(o[1],k)?[o[0],e[1]]:e}).sort((a,b)=>b[1]-a[1]).slice(0,5);")
+
 io.open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf8').write(s)
 left = sorted(set(re.findall(r"[^\n]{0,40}(?:\b14\b|[Cc]hapter)[^\n]{0,40}", re.sub(r'/\*[\s\S]*?\*/', '', s[s.index('<body'):]))))
 print('index.html written: %d KB. Lines still saying 14 or "chapter" outside comments: %d (see --left)' % (len(s) // 1024, len(left)))
