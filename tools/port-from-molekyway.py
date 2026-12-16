@@ -292,6 +292,11 @@ NEW_BOSS = r"""function drawBoss(o){const R=o?o.R:Math.min(G.w*.15,G.h*.2),x=o?o
  cx.restore()}"""
 rx(r"function drawBoss\(o\)\{[\s\S]*?\n cx\.restore\(\)\}", lambda m: NEW_BOSS)
 
+# The ending brings every planet back. The engine lays out 14 planets as two rows of 7; with 17,
+# planets 15 to 17 landed on top of planets 8 to 10 (found on the iPhone, v1.3). Two rows of 9 and 8.
+r("PLANETS.forEach((p,i)=>{const j=i%7;act({k:'planet',ch:p.ch,x:.1+j*.133,y:(i<7?.2:.36)-Math.sin(j/6*Math.PI)*.05,s:.05,",
+  "PLANETS.forEach((p,i)=>{const j=i%9;act({k:'planet',ch:p.ch,x:(i<9?.08:.132)+j*.105,y:(i<9?.2:.36)-Math.sin(j/(i<9?8:7)*Math.PI)*.05,s:.044,")
+
 io.open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf8').write(s)
 left = sorted(set(re.findall(r"[^\n]{0,40}(?:\b14\b|[Cc]hapter)[^\n]{0,40}", re.sub(r'/\*[\s\S]*?\*/', '', s[s.index('<body'):]))))
 print('index.html written: %d KB. Lines still saying 14 or "chapter" outside comments: %d (see --left)' % (len(s) // 1024, len(left)))

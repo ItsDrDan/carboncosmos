@@ -1950,7 +1950,7 @@ CINE=(()=>{const sec=$('cine'),scr=$('cScreen'),lay=$('cLayer'),box=$('cBox'),sk
   const boss=act({k:'boss',x:.5,y:-.4,ty:.26,s:.1,sp:3,hp:.2,pose:3}),ship=act({k:'ship',x:.5,y:1.3,s:.06,sp:2.2,hover:{x:.5,y:.5,dx:.05,dy:.012,r:0,dr:.08}});
   if(pa('entropy-mad')){await say('Madame Isomer',pa('entropy-mad'),'No! You can tell them apart?');await say('Madame Isomer',porBoss('entropy-lost'),'My beautiful look-alikes!')}else await say('Madame Isomer',porBoss('entropy-lost'),'No! You can tell them apart? My beautiful look-alikes!');
   setBg('galaxy');boss.tsc=.3;boss.slow=1.1;boss.tx=.94;boss.ty=.52;boss.sp=.8;shake();SFX.boom();tune('story');
-  PLANETS.forEach((p,i)=>{const j=i%7;act({k:'planet',ch:p.ch,x:.1+j*.133,y:(i<7?.2:.36)-Math.sin(j/6*Math.PI)*.05,s:.05,sc:0,g:1,tg:1,t:-.3-i*.09})});
+  PLANETS.forEach((p,i)=>{const j=i%9;act({k:'planet',ch:p.ch,x:(i<9?.08:.132)+j*.105,y:(i<9?.2:.36)-Math.sin(j/(i<9?8:7)*Math.PI)*.05,s:.044,sc:0,g:1,tg:1,t:-.3-i*.09})});
   await wait(1900);shock={x:.5,y:.5,r:.03,to:0,c:'143,245,226'};SFX.start();
   await say('The Carbon Cosmos','',STORY.end);
   await say('Mission Control',porShip(),'Outstanding flying, Guardian. Seventeen worlds, one galaxy, and every molecule back where it belongs.');
