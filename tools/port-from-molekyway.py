@@ -54,7 +54,7 @@ r("'final-exam-3a'", "'final-exam-3b'", None)
 r('3A-', '3B-', None)
 r("const PLAYLIST='PLEaxsqCAZKoAvzESG5KwkzeNLHWl0ElL9';", "const PLAYLIST='PLEaxsqCAZKoCKsxdsJLMbZTqSuBQF2z2f';")
 r("const GAME_ICON='🚀';", "const GAME_ICON='🧬';")
-r('🚀 Space Review • ItsDrDan', '🧬 Space Review • ItsDrDan')
+r('🚀 CHEM Blast-Off • ItsDrDan', '🧬 CHEM Blast-Off • ItsDrDan')
 
 # ---- 17 planets, one per CHEM 3B Study Hub unit (titles match games/data/hub.js)
 P = [('Functiona', 'Organic Compounds: Structure & Functional Groups', '#9fd8a8', '#3f9a5a', 0),
@@ -299,15 +299,7 @@ r("PLANETS.forEach((p,i)=>{const j=i%7;act({k:'planet',ch:p.ch,x:.1+j*.133,y:(i<
 
 # v1.3.2: the high-score boards start with this game's own cast (ISO = Madame Isomer, MIS = Major Misfold, MIT = an Isomite).
 r("HS_SEED=[['ENT',1500],['DIS',1100],['SCR',800],", "HS_SEED=[['ISO',1500],['MIS',1100],['MIT',800],")
-# v1.3.2: a scene picked in the Flight Log while the title screen is still up used to do nothing.
-# Now the pick starts the game (as a tap on Start would) and the scene plays right after.
-r("  const b=e.target.closest('[data-cine],[data-pic]');if(!b)return;if(RM||S.easy)return toast(S.easy?'Scenes are off in Support mode.':'Scenes are off because your device asks for less motion.');MUSIC.test='';b.dataset.pic?api.picture(b.dataset.pic):b.dataset.cine==='end'?api.ending():api.replay()});",
-  "  const b=e.target.closest('[data-cine],[data-pic]');if(!b)return;if(RM||S.easy)return toast(S.easy?'Scenes are off in Support mode.':'Scenes are off because your device asks for less motion.');MUSIC.test='';const go=()=>b.dataset.pic?api.picture(b.dataset.pic):b.dataset.cine==='end'?api.ending():api.replay();if(on&&auto){pend=go;skip()}else if(on&&$('cStart')&&res){pend=go;res()}else go()});")
-# ...and the same while the title screen's idle demo is playing: the demo stops and the scene plays.
-r("try{await intro()}catch(e){if(e!==SKIP)throw e}auto=false;skipped=false}", "try{await intro()}catch(e){if(e!==SKIP)throw e}auto=false;skipped=false;if(pend)break}")
-r(" $('gallery').addEventListener('click',e=>{const t=e.target.closest('[data-trk]');", " let pend=null;$('gallery').addEventListener('click',e=>{const t=e.target.closest('[data-trk]');")
-r("S.cut=S.cut||{};if(!S.cut.intro){S.cut.intro=1;save()}app.classList.remove('boot');goTop();const m=$('mapCard');m.classList.remove('cin');void m.offsetWidth;m.classList.add('cin')};",
-  "S.cut=S.cut||{};const first=!S.cut.intro;if(first){S.cut.intro=1;save()}app.classList.remove('boot');goTop();const m=$('mapCard');m.classList.remove('cin');void m.offsetWidth;m.classList.add('cin');if(pend){const p=pend;pend=null;if(!first)setTimeout(p,60)}};")
+# (v1.3.2's scene-button fix now lives in Mole-ky Way! itself, v1.24.2, so it ports over with the engine.)
 
 io.open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf8').write(s)
 left = sorted(set(re.findall(r"[^\n]{0,40}(?:\b14\b|[Cc]hapter)[^\n]{0,40}", re.sub(r'/\*[\s\S]*?\*/', '', s[s.index('<body'):]))))
