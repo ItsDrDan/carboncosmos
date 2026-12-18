@@ -149,6 +149,8 @@ r("if(gi){k2.globalAlpha=Math.min(1,a.g);k2.drawImage(gi,x-r,yy-r,r*2,r*2);k2.gl
 
 # ---- no CHEM 3A question templates or chemistry-as-action waves here (GEN stays empty; the engine skips them)
 rx(r"const GEN=\{1:\[\[[^\n]*\n", "const GEN={};   /* CHEM 3B has no 🔢 New numbers templates yet */\n")
+# ---- the Mole-ky Way! v1.26 CHEM 3A templates (MWX block + the line that adds them to GEN) stay out; the no-repeat memory comes over as is
+rx(r"/\* MWX-START[\s\S]*?/\* MWX-END \*/\n(?:/\*[^\n]*\n)?Object\.keys\(MWX\.T\)[^\n]*\n", "")
 
 # ---- exam battles: no fixed Exam 1 / Exam 2 section maps for CHEM 3B yet, so the picker is the final or your own units
 rx(r"const EXSETS=\{1:\{name:'Exam 1'[\s\S]*?\n(?=const exSet=)", "/* The four CHEM 3B exams: which units each one covers (from the topics of Dr. Dan's Fall 2025 exams and the Exam 4 study guide; topics only, no exam questions). One scored section per unit, in order. */\nconst EXU=(n,ct)=>[PLANETS[n-1].title+' (Unit '+n+')',(k,c)=>c===n,ct];\nconst EXSETS={1:{name:'Exam 1',chs:[1,2,3,4],label:'Units 1–4',secs:[EXU(1,3),EXU(2,4),EXU(3,3),EXU(4,4)]},2:{name:'Exam 2',chs:[5,6,7,8],label:'Units 5–8',secs:[EXU(5,4),EXU(6,3),EXU(7,4),EXU(8,3)]},3:{name:'Exam 3',chs:[9,10,11,12],label:'Units 9–12',secs:[EXU(9,4),EXU(10,3),EXU(11,4),EXU(12,3)]},4:{name:'Exam 4',chs:[13,14,15,16,17],label:'Units 13–17',secs:[EXU(13,3),EXU(14,3),EXU(15,3),EXU(16,3),EXU(17,2)]}};\n")
