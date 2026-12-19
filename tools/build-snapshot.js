@@ -12,15 +12,16 @@ const file = fs.readdirSync(ROOT).filter(f => /^index\.html$/.test(f)).sort().po
 const bank = JSON.parse(fs.readFileSync(path.join(QB, 'bank', 'final-exam-3b.json'), 'utf8'));
 const NEEDS_VISUAL = /((in|from|use|using) the (table|graph|figure|diagram|image)\b|schematic graph|the (table|graph|figure|diagram|image) (shows|below|above)|shown (above|below))/i;
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-const items = [];
+const items = [], used = new Set();   /* a question filed under two units goes in once: the game finds it under either unit */
 for (let ch = 1; ch <= 17; ch++) {
-  const ok = bank.filter(q => q.type === 'mc' && q.chapters.includes('3B-' + ch) && q.choices.length === 4 && q.difficulty <= 2 && q.hint && q.explain &&
+  const ok = bank.filter(q => !used.has(q.id) && q.type === 'mc' && q.chapters.includes('3B-' + ch) && q.choices.length === 4 && q.difficulty <= 2 && q.hint && q.explain &&
     Array.isArray(q.why) && q.why.filter(Boolean).length === 3 && !NEEDS_VISUAL.test(q.prompt) && !/<(svg|table|img)/.test(JSON.stringify(q.html || '')));
   const bySkill = {}; ok.forEach(q => (bySkill[q.skill] = bySkill[q.skill] || []).push(q));
   const keys = Object.keys(bySkill).sort(), take = []; let i = 0;
   while (take.length < 5 && keys.some(k => bySkill[k].length)) { const l = bySkill[keys[i++ % keys.length]]; if (l.length) take.push(l.shift()); }
   if (take.length < 5) throw new Error('Chapter ' + ch + ': only ' + take.length + ' usable items');
   for (const q of take) {
+    used.add(q.id);
     const o = { id: q.id, skill: q.skill, chapters: q.chapters, type: 'mc', difficulty: q.difficulty, calc: q.calc, prompt: q.prompt, choices: q.choices, answer: q.answer, hint: q.hint, explain: q.explain, why: q.why };
     if (q.html) { const h = {}; for (const k of ['prompt', 'choices', 'hint', 'explain', 'why']) if (q.html[k] != null && !same(q.html[k], q[k])) h[k] = q.html[k]; if (Object.keys(h).length) { if (h.choices || h.why) { h.choices = q.html.choices; h.why = q.html.why; } o.html = h; } }
     items.push(o);
